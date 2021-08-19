@@ -12,6 +12,19 @@ import {
 } from '@screens/PDexV3/features/Contribute/Contribute.selector';
 import InputsGroup from '@screens/PDexV3/features/Contribute/Contribute.InputsGroup';
 import PropTypes from 'prop-types';
+import {createForm} from '@components/core/reduxForm';
+import {formConfigs} from '@screens/PDexV3/features/Contribute/Contribute.constant';
+
+const initialFormValues = {
+  inputToken: '',
+  outputToken: '',
+};
+
+const Form = createForm(formConfigs.formName, {
+  initialValues: initialFormValues,
+  destroyOnUnmount: true,
+  enableReinitialize: true,
+});
 
 const Extra = React.memo(() => {
   const data = useSelector(contributeDataSelector);
@@ -31,15 +44,19 @@ const Contribute = React.memo(({ onRefresh }) => {
   return (
     <View style={mainStyle.container}>
       <Header title="Add Liquidity" />
-      <ScrollView
-        refreshControl={(<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />)}
-      >
-        <InputsGroup />
-        <RoundCornerButton
-          style={mainStyle.button}
-          title="Add liquidity"
-        />
-        <Extra />
+      <ScrollView refreshControl={(<RefreshControl refreshing={isLoading} onRefresh={onRefresh} />)}>
+        <Form>
+          {({ handleSubmit }) => (
+            <>
+              <InputsGroup />
+              <RoundCornerButton
+                style={mainStyle.button}
+                title="Add liquidity"
+              />
+              <Extra />
+            </>
+          )}
+        </Form>
       </ScrollView>
     </View>
   );

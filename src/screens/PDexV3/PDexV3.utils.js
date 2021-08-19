@@ -103,12 +103,12 @@ export const parseInputWithText = ({ text, token }) => {
 export const calculateContributeValue = ({ inputValue, outputToken, inputPool, outputPool, isInput }) => {
   if (!inputPool || !outputPool) return;
   if (!outputToken || !isNumber(inputValue) || isNaN(inputValue) || !inputValue) {
-    return { outputValue: 0, outputText: '0' };
+    return '';
   }
   const number = new BigNumber(inputValue).multipliedBy(outputPool).dividedBy(inputPool).toNumber();
   const outputValue = isInput ? floor(number) : ceil(number);
   const outputText = format.amountFull(outputValue, outputToken.pDecimals);
-  return { value: outputValue, text: outputText };
+  return outputText;
 };
 
 export const formatBalance = (token1, token2, token1Value, token2Value) => {

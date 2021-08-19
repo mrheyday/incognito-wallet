@@ -3,16 +3,10 @@ import TYPES from '@screens/PDexV3/features/Contribute/Contribute.constant';
 const initialState = {
   isFetching: false,
   isFetched: false,
-  isFetchingBalance: false,
-  isFetchedBalance: false,
   poolId: '',
   poolDetail: undefined,
-  inputText: '',
-  inputValue: 0,
-  inputBalance: undefined,
-  outputText: '',
-  outputValue: 0,
-  outputBalance: undefined
+  inputToken: undefined,
+  outputToken: undefined,
 };
 
 const contributeReducer = (state = initialState, action) => {
@@ -38,20 +32,6 @@ const contributeReducer = (state = initialState, action) => {
       isFetched: false
     };
   }
-  case TYPES.ACTION_FETCHING_BALANCE: {
-    return {
-      ...state,
-      isFetchingBalance: true,
-      isFetchedBalance: false,
-    };
-  }
-  case TYPES.ACTION_FETCHED_BALANCE: {
-    return {
-      ...state,
-      isFetchingBalance: false,
-      isFetchedBalance: true,
-    };
-  }
   case TYPES.ACTION_UPDATE_POOL_ID: {
     return {
       ...state,
@@ -64,24 +44,16 @@ const contributeReducer = (state = initialState, action) => {
       poolDetail: action.payload,
     };
   }
-  case TYPES.ACTION_UPDATE_CONTRIBUTE_VALUE: {
-    return {
-      ...state,
-      ...action.payload
-    };
-  }
-  case TYPES.ACTION_UPDATE_BALANCE: {
-    const { inputBalance, outputBalance } = action?.payload;
-    return {
-      ...state,
-      inputBalance,
-      outputBalance,
-    };
-  }
   case TYPES.ACTION_FREE_CONTRIBUTE: {
     return {
       ...state,
       ...initialState,
+    };
+  }
+  case TYPES.ACTION_SET_TOKEN_ID: {
+    return {
+      ...state,
+      ...action.payload,
     };
   }
   default:

@@ -1,8 +1,8 @@
-import TYPES from '@screens/PDexV3/features/Contribute/Contribute.constant';
+import TYPES, {formConfigs} from '@screens/PDexV3/features/Contribute/Contribute.constant';
 import { ExHandler } from '@services/exception';
 import {
   contributeDataSelector,
-  contributePoolIDSelector
+  contributePoolIDSelector, inputAmountSelector
 } from '@screens/PDexV3/features/Contribute/Contribute.selector';
 import {calculateContributeValue, parseInputWithText} from '@screens/PDexV3/PDexV3.utils';
 import Util from '@utils/Util';
@@ -10,6 +10,8 @@ import {pDexV3Selector} from '@screens/PDexV3';
 import {getDefaultAccountWalletSelector} from '@src/redux/selectors/shared';
 import {batch} from 'react-redux';
 import { PrivacyVersion } from 'incognito-chain-web-js/build/wallet';
+import { change } from 'redux-form';
+import {getBalance} from '@src/redux/actions/token';
 
 const actionUpdateContributePoolID = ({ poolId }) => ({
   type: TYPES.ACTION_UPDATE_POOL_ID,
@@ -33,46 +35,14 @@ const actionFetchFail = () => ({
   type: TYPES.ACTION_FETCH_FAIL,
 });
 
-const actionUpdateContributeValue = (payload) => ({
-  type: TYPES.ACTION_UPDATE_CONTRIBUTE_VALUE,
-  payload,
-});
-
-const actionUpdateBalance = (payload) => ({
-  type: TYPES.ACTION_UPDATE_BALANCE,
-  payload,
-});
-
 const actionFeeContribute = () => ({
   type: TYPES.ACTION_FREE_CONTRIBUTE,
 });
 
-const actionFetchingBalance = () => ({
-  type: TYPES.ACTION_FETCHING_BALANCE,
+const actionSetToken = (payload) => ({
+  type: TYPES.ACTION_SET_TOKEN_ID,
+  payload
 });
-
-const actionFetchedBalance = () => ({
-  type: TYPES.ACTION_FETCHED_BALANCE,
-});
-
-const actionLoadingBalance = ({ tokenID1, tokenID2 }) => async (dispatch, getState) => {
-  try {
-    const state = getState();
-    if (!tokenID1 || !tokenID1) return;
-    dispatch(actionFetchingBalance());
-    const accountWallet = getDefaultAccountWalletSelector(state);
-    const tasks = [
-      accountWallet.getBalance({ tokenID: tokenID1, version: PrivacyVersion.ver2 }),
-      accountWallet.getBalance({ tokenID: tokenID2, version: PrivacyVersion.ver2 }),
-    ];
-    const [inputBalance, outputBalance] = await Promise.all(tasks);
-    dispatch(actionUpdateBalance({ inputBalance, outputBalance }));
-  } catch (error) {
-    new ExHandler(error).showErrorToast();
-  } finally {
-    dispatch(actionFetchedBalance());
-  }
-};
 
 const actionFetchData = () => async (dispatch, getState) => {
   try {
@@ -107,7 +77,12 @@ const actionFetchData = () => async (dispatch, getState) => {
       const { token1Id, token2Id } = poolDetail;
       batch(() => {
         dispatch(actionUpdatePoolDetail(poolDetail));
-        dispatch(actionLoadingBalance({ tokenID1: token1Id, tokenID2: token2Id }));
+        dispatch(getBalance(token1Id));
+        dispatch(getBalance(token2Id));
+        dispatch(actionSetToken({
+          inputToken: token1Id,
+          outputToken: token2Id,
+        }));
       });
     }
   } catch (error) {
@@ -121,21 +96,19 @@ const actionFetchData = () => async (dispatch, getState) => {
 const actionChangeInput = (newInput) => async (dispatch, getState) => {
   try {
     const state = getState();
-    const { token1, token2, token1PoolValue, token2PoolValue, } = contributeDataSelector(state);
-    const inputValue = parseInputWithText({ text: newInput, token: token1 });
-    const { text: outputText, value: outputValue } = calculateContributeValue({
+    const { inputToken, outputToken, token1PoolValue, token2PoolValue, } = contributeDataSelector(state);
+    dispatch(change(formConfigs.formName, formConfigs.inputToken, newInput));
+    const inputValue = parseInputWithText({ text: newInput, token: inputToken });
+    const outputText = calculateContributeValue({
       inputValue,
-      outputToken: token2,
+      outputToken,
       inputPool: token1PoolValue,
       outputPool: token2PoolValue,
       isInput: true
     });
-    dispatch(actionUpdateContributeValue({
-      inputText: newInput,
-      inputValue,
-      outputText,
-      outputValue
-    }));
+    batch(() => {
+      dispatch(change(formConfigs.formName, formConfigs.outputToken, outputText));
+    });
   } catch (error) {
     new ExHandler(error).showErrorToast();
   }
@@ -144,21 +117,19 @@ const actionChangeInput = (newInput) => async (dispatch, getState) => {
 const actionChangeOutput = (newOutput) => async (dispatch, getState) => {
   try {
     const state = getState();
-    const { token1, token2, token1PoolValue, token2PoolValue, } = contributeDataSelector(state);
-    const outputValue = parseInputWithText({ text: newOutput, token: token2 });
-    const { text: inputText, value: inputValue } = calculateContributeValue({
+    const { inputToken, outputToken, token1PoolValue, token2PoolValue, } = contributeDataSelector(state);
+    const outputValue = parseInputWithText({ text: newOutput, token: outputToken });
+    const inputText = calculateContributeValue({
       inputValue: outputValue,
-      outputToken: token1,
+      outputToken: inputToken,
       inputPool: token2PoolValue,
       outputPool: token1PoolValue,
       isInput: true
     });
-    dispatch(actionUpdateContributeValue({
-      inputText,
-      inputValue,
-      outputText: newOutput,
-      outputValue,
-    }));
+    batch(() => {
+      dispatch(change(formConfigs.formName, formConfigs.inputToken, inputText));
+      dispatch(change(formConfigs.formName, formConfigs.outputToken, newOutput));
+    });
   } catch (error) {
     new ExHandler(error).showErrorToast();
   }
@@ -168,9 +139,7 @@ export default ({
   actionUpdateContributePoolID,
   actionUpdatePoolDetail,
   actionFetchData,
-  actionUpdateContributeValue,
   actionChangeInput,
   actionChangeOutput,
-  actionLoadingBalance,
   actionFeeContribute,
 });

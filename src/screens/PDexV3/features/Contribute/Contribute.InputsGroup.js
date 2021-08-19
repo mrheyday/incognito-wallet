@@ -4,26 +4,47 @@ import PropTypes from 'prop-types';
 import {AddBreakLine, TradeInputAmount} from '@components/core';
 import withInput from '@screens/PDexV3/features/Contribute/Contribute.enhanceInput';
 import {useSelector} from 'react-redux';
-import {contributeDataSelector, contributeValueSelector} from '@screens/PDexV3/features/Contribute/Contribute.selector';
+import {
+  contributeDataSelector,
+  outputAmountSelector,
+  inputAmountSelector, testInputAmountSelector
+} from '@screens/PDexV3/features/Contribute/Contribute.selector';
 import styled from '@screens/PDexV3/features/Contribute/Contribute.styled';
+import {Field} from 'redux-form';
+import {formConfigs} from '@screens/PDexV3/features/Contribute/Contribute.constant';
+import {validator} from '@components/core/reduxForm';
 
 const InputsGroup = ({ onChangeInput, onChangeOutput }) => {
-  const { token1, token2 } = useSelector(contributeDataSelector);
-  const { inputText, outputText } = useSelector(contributeValueSelector);
+  const { inputToken, outputToken } = useSelector(contributeDataSelector);
+  const inputAmount = useSelector(inputAmountSelector);
+  const outputAmount = useSelector(outputAmountSelector);
+  const test = useSelector(testInputAmountSelector)(formConfigs.inputToken);
   return (
     <View style={styled.wrapInput}>
-      <TradeInputAmount
+      <Field
+        component={TradeInputAmount}
+        name={formConfigs.inputToken}
         hasInfinityIcon
-        symbol={token1 && token1?.symbol}
+        symbol={inputToken && inputToken?.symbol}
+        validate={[
+          ...validator.combinedAmount,
+        ]}
         onChangeText={onChangeInput}
-        value={inputText}
+        // editableInput={inputAmount.isLoading}
+        loadingBalance={inputAmount.isLoading}
       />
       <AddBreakLine />
-      <TradeInputAmount
+      <Field
+        component={TradeInputAmount}
+        name={formConfigs.outputToken} //
         hasInfinityIcon
-        symbol={token2 && token2?.symbol}
+        symbol={outputToken && outputToken?.symbol}
+        validate={[
+          ...validator.combinedAmount,
+        ]}
         onChangeText={onChangeOutput}
-        value={outputText}
+        // editableInput={outputAmount.isLoading}
+        loadingBalance={outputAmount.isLoading}
       />
     </View>
   );
