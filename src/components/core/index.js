@@ -38,3 +38,4 @@ export { default as Tabs } from './Tabs';
 export { default as TradeInputAmount } from './TradeInputAmount';
 export { default as SwapButton } from './SwapButton';
 export { default as Divider } from './Divider';
+export { default as AddBreakLine } from './AddBreakLine';

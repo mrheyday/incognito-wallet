@@ -98,11 +98,15 @@ import HomePDexV3 from '@screens/PDexV3/features/Home';
 import { PoolsList } from '@screens/PDexV3/features/Pools';
 import Trade from '@screens/PDexV3/features/Trade';
 import CreatePool from '@screens/PDexV3/features/CreatePool';
-import ContributePool from '@screens/PDexV3/features/ContributePool';
+import ContributePool from '@screens/PDexV3/features/Contribute';
 import RemovePool from '@screens/PDexV3/features/RemovePool';
 import { ReviewOrderSwap } from '@src/screens/PDexV3/features/Swap';
 import OrderLimit from '@src/screens/PDexV3/features/OrderLimit';
 import SelectTokenTrade from '@screens/PDexV3/features/SelectToken';
+import HomeLiquidityHistories from '@screens/PDexV3/features/HomeLiquidityHistories';
+import ContributeHistoryDetail from '@screens/PDexV3/features/ContributeHistoryDetail';
+import RemovePoolHistoriesDetail from '@screens/PDexV3/features/RemovePoolHistoriesDetail';
+import WithdrawRewardHistoriesDetail from '@screens/PDexV3/features/WithdrawRewardHistoriesDetail';
 
 const masterKeyRoutes = [
   {
@@ -156,10 +160,6 @@ const pDexV3Routes = [
     name: routeNames.PoolsList,
   },
   {
-    screen: LiquidityV3,
-    name: routeNames.Dex,
-  },
-  {
     screen: Trade,
     name: routeNames.Trade,
   },
@@ -187,6 +187,22 @@ const pDexV3Routes = [
     screen: SelectTokenTrade,
     name: routeNames.SelectTokenTrade,
   },
+  {
+    screen: HomeLiquidityHistories,
+    name: routeNames.HomeLiquidityHistories,
+  },
+  {
+    screen: ContributeHistoryDetail,
+    name: routeNames.ContributeHistoryDetail,
+  },
+  {
+    screen: RemovePoolHistoriesDetail,
+    name: routeNames.RemovePoolHistoriesDetail,
+  },
+  {
+    screen: WithdrawRewardHistoriesDetail,
+    name: routeNames.WithdrawRewardHistoriesDetail,
+  }
 ];
 
 const routes = [

@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { compose } from 'recompose';
 import ErrorBoundary from '@src/components/ErrorBoundary';
 import Wizard from '@screens/Wizard';
-import { useSelector, useDispatch } from 'react-redux';
+import {useSelector, useDispatch, batch} from 'react-redux';
 import { login } from '@src/services/auth';
 import { CONSTANT_KEYS } from '@src/constants';
 import { reloadWallet } from '@src/redux/actions/wallet';
@@ -32,6 +32,7 @@ import KeepAwake from 'react-native-keep-awake';
 import { COLORS, FONT } from '@src/styles';
 import { accountServices } from '@src/services/wallet';
 import { actionLogEvent } from '@src/screens/Performance';
+import contributeActions from '@screens/PDexV3/features/Contribute/Contribute.actions';
 import {
   wizardSelector,
   isFollowedDefaultPTokensSelector,
@@ -305,7 +306,9 @@ const enhance = (WrappedComp) => (props) => {
         isFetched && //finish splash screen
         !errorMsg //no error
       ) {
-        navigation.navigate(routeNames.Trade);
+        batch(() => {
+          navigation.navigate(routeNames.HomeLiquidityHistories);
+        });
       }
     }, [masterKeys, isInitialing, isCreating, isMigrated, isFetched, errorMsg]),
   );

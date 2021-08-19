@@ -163,4 +163,8 @@ export default {
   RemovePool: 'RemovePool',
   OrderLimit: 'OrderLimit',
   SelectTokenTrade: 'SelectTokenTrade',
+  HomeLiquidityHistories: 'HomeLiquidityHistories',
+  ContributeHistoryDetail: 'ContributeHistoryDetail',
+  RemovePoolHistoriesDetail: 'RemovePoolHistoriesDetail',
+  WithdrawRewardHistoriesDetail: 'WithdrawRewardHistoriesDetail'
 };
