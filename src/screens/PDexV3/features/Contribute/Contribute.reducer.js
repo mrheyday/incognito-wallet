@@ -1,4 +1,5 @@
 import TYPES from '@screens/PDexV3/features/Contribute/Contribute.constant';
+import {ACCOUNT_CONSTANT} from 'incognito-chain-web-js/build/wallet';
 
 const initialState = {
   isFetching: false,
@@ -7,6 +8,7 @@ const initialState = {
   poolDetail: undefined,
   inputToken: undefined,
   outputToken: undefined,
+  feeAmount: ACCOUNT_CONSTANT.MAX_FEE_PER_TX,
 };
 
 const contributeReducer = (state = initialState, action) => {

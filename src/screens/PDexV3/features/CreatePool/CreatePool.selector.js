@@ -1,72 +1,81 @@
 import {createSelector} from 'reselect';
 import {getPrivacyDataByTokenID as getPrivacyDataByTokenIDSelector} from '@src/redux/selectors/selectedPrivacy';
-import { allTokensIDsSelector } from '@src/redux/selectors/token';
-import {PRV_ID} from '@src/constants/common';
+import {allTokensIDsSelector} from '@src/redux/selectors/token';
+import {sharedSelector} from '@src/redux/selectors';
+import {getInputAmount} from '@screens/PDexV3/features/CreatePool/CreatePool.utils';
+import {contributeSelector} from '@screens/PDexV3/features/Contribute';
+import {formatBalance} from '@screens/PDexV3';
 
-const createPoolSelector = createSelector(
+export const createPoolSelector = createSelector(
   (state) => state.pDexV3,
   ({ createPool }) => createPool
 );
 
-export const createPoolValueSelector = createSelector(
+export const tokenSelector = createSelector(
   createPoolSelector,
-  (createPool) => {
-    const { inputText, inputValue, outputText, outputValue } = createPool;
+  getPrivacyDataByTokenIDSelector,
+  ({ inputToken, outputToken }, getPrivacyDataByTokenID) => {
+    if (!inputToken || !outputToken) return {};
+    const _inputToken = getPrivacyDataByTokenID(inputToken);
+    const _outputToken = getPrivacyDataByTokenID(outputToken);
     return {
-      inputText,
-      inputValue,
-      outputText,
-      outputValue
+      inputToken: _inputToken,
+      outputToken: _outputToken,
     };
   }
 );
 
-export const inputTokenSelector = createSelector(
-  createPoolSelector,
-  getPrivacyDataByTokenIDSelector,
-  (createPool, getPrivacyDataByTokenID) => {
-    let { inputTokenID }  = createPool;
-    if (!inputTokenID) inputTokenID = PRV_ID;
-    return getPrivacyDataByTokenID(inputTokenID);
+export const hookFactoriesSelector = createSelector(
+  tokenSelector,
+  sharedSelector.isGettingBalance,
+  ({ inputToken, outputToken }, isGettingBalance) => {
+    let balanceStr = '';
+    let isLoadingBalance = true;
+    if (inputToken || outputToken) {
+      balanceStr = formatBalance(inputToken, outputToken, inputToken.amount, outputToken?.amount);
+      isLoadingBalance = isGettingBalance.includes(inputToken?.tokenId) || isGettingBalance.includes(outputToken?.tokenId);
+    }
+    return [
+      {
+        label: 'Balance',
+        value: balanceStr,
+        loading: isLoadingBalance
+      },
+    ];
   }
 );
 
-export const outputTokenSelector = createSelector(
-  createPoolSelector,
-  getPrivacyDataByTokenIDSelector,
-  allTokensIDsSelector,
-  (createPool, getPrivacyDataByTokenID, allTokenIDs) => {
-    let { outputTokenID }  = createPool;
-    if (!outputTokenID) outputTokenID = allTokenIDs[0] !== PRV_ID ? allTokenIDs[0] : allTokenIDs[1];
-    return getPrivacyDataByTokenID(outputTokenID);
-  }
-);
-
-export const createPoolDataSelector = createSelector(
-  createPoolValueSelector,
-  (data) => {
-    return {
-      ...data,
-    };
-  }
+export const feeAmountSelector = createSelector(
+  contributeSelector,
+  ({ feeAmount }) => feeAmount,
 );
 
 export const inputTokensListSelector = createSelector(
-  inputTokenSelector,
   allTokensIDsSelector,
+  tokenSelector,
   getPrivacyDataByTokenIDSelector,
-  (inputToken, tokenIDs, getPrivacyDataByTokenID) => {
-    if (!tokenIDs) return [];
-    return tokenIDs.filter((tokenID) => (tokenID !== inputToken?.tokenId && tokenID)).map(tokenID => getPrivacyDataByTokenID(tokenID));
+  (tokenIDs, { inputToken }, getPrivacyDataByTokenID) => {
+    if (!tokenIDs || !inputToken) return [];
+    return tokenIDs.filter((tokenID) => (tokenID !== inputToken?.tokenId)).map(tokenID => getPrivacyDataByTokenID(tokenID));
   }
 );
 
 export const outputTokensListSelector = createSelector(
-  outputTokenSelector,
   allTokensIDsSelector,
+  tokenSelector,
   getPrivacyDataByTokenIDSelector,
-  (inputToken, tokenIDs, getPrivacyDataByTokenID) => {
-    if (!tokenIDs) return [];
-    return tokenIDs.filter((tokenID) => (tokenID !== inputToken?.tokenId)).map(tokenID => getPrivacyDataByTokenID(tokenID));
+  (tokenIDs, { outputToken }, getPrivacyDataByTokenID) => {
+    if (!tokenIDs || !outputToken) return [];
+    return tokenIDs.filter((tokenID) => (tokenID !== outputToken?.tokenId)).map(tokenID => getPrivacyDataByTokenID(tokenID));
   }
 );
+
+export const inputAmountSelector = createSelector(
+  (state) => state,
+  sharedSelector.isGettingBalance,
+  tokenSelector,
+  feeAmountSelector,
+  getInputAmount,
+);
+
+

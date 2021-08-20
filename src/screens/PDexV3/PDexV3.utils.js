@@ -105,7 +105,8 @@ export const calculateContributeValue = ({ inputValue, outputToken, inputPool, o
   if (!outputToken || !isNumber(inputValue) || isNaN(inputValue) || !inputValue) {
     return '';
   }
-  const number = new BigNumber(inputValue).multipliedBy(outputPool).dividedBy(inputPool).toNumber();
+  const rate = format.toFixed(new BigNumber(outputPool).dividedBy(inputPool).toNumber(), outputToken.pDecimals);
+  const number = new BigNumber(inputValue).multipliedBy(rate).toNumber();
   const outputValue = isInput ? floor(number) : ceil(number);
   const outputText = format.amountFull(outputValue, outputToken.pDecimals);
   return outputText;

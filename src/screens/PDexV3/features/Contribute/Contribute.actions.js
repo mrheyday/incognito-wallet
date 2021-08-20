@@ -2,14 +2,12 @@ import TYPES, {formConfigs} from '@screens/PDexV3/features/Contribute/Contribute
 import { ExHandler } from '@services/exception';
 import {
   contributeDataSelector,
-  contributePoolIDSelector, inputAmountSelector
+  contributePoolIDSelector,
 } from '@screens/PDexV3/features/Contribute/Contribute.selector';
 import {calculateContributeValue, parseInputWithText} from '@screens/PDexV3/PDexV3.utils';
 import Util from '@utils/Util';
 import {pDexV3Selector} from '@screens/PDexV3';
-import {getDefaultAccountWalletSelector} from '@src/redux/selectors/shared';
 import {batch} from 'react-redux';
-import { PrivacyVersion } from 'incognito-chain-web-js/build/wallet';
 import { change } from 'redux-form';
 import {getBalance} from '@src/redux/actions/token';
 

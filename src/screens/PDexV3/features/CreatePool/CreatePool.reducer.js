@@ -1,12 +1,10 @@
 import TYPES from '@screens/PDexV3/features/CreatePool/CreatePool.constant';
+import {ACCOUNT_CONSTANT} from 'incognito-chain-web-js/build/wallet';
 
 const initialState = {
-  inputTokenID: '',
-  outputTokenID: '',
-  inputText: '',
-  inputValue: 0,
-  outputText: '',
-  outputValue: 0
+  inputToken: undefined,
+  outputToken: undefined,
+  feeAmount: ACCOUNT_CONSTANT.MAX_FEE_PER_TX,
 };
 
 const createPoolReducer = (state = initialState, action) => {
@@ -20,13 +18,13 @@ const createPoolReducer = (state = initialState, action) => {
   case TYPES.ACTION_SET_INPUT_TOKEN_IDSTR: {
     return {
       ...state,
-      inputTokenID: action?.payload,
+      inputToken: action?.payload,
     };
   }
   case TYPES.ACTION_SET_OUTPUT_TOKEN_IDSTR: {
     return {
       ...state,
-      outputTokenID: action?.payload,
+      outputToken: action?.payload,
     };
   }
   default:

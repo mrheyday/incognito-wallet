@@ -8,4 +8,11 @@ const TYPES = {
   ACTION_FREE_CREATE_POOL: '[pDexV3][createPool] Action free create pool',
 };
 
+export const formConfigs = {
+  formName: 'FORM_CREATE_POOL',
+  inputToken: 'inputToken',
+  outputToken: 'outputToken',
+};
+
+
 export default TYPES;

@@ -1,24 +1,23 @@
 import React from 'react';
 import {View} from 'react-native';
 import PropTypes from 'prop-types';
-import {AddBreakLine, TradeInputAmount} from '@components/core';
+import {AddBreakLine} from '@components/core';
 import withInput from '@screens/PDexV3/features/Contribute/Contribute.enhanceInput';
 import {useSelector} from 'react-redux';
 import {
   contributeDataSelector,
-  outputAmountSelector,
-  inputAmountSelector, testInputAmountSelector
+  inputAmountSelector
 } from '@screens/PDexV3/features/Contribute/Contribute.selector';
 import styled from '@screens/PDexV3/features/Contribute/Contribute.styled';
 import {Field} from 'redux-form';
 import {formConfigs} from '@screens/PDexV3/features/Contribute/Contribute.constant';
-import {validator} from '@components/core/reduxForm';
+import {validator, RFTradeInputAmount as TradeInputAmount} from '@components/core/reduxForm';
 
 const InputsGroup = ({ onChangeInput, onChangeOutput }) => {
   const { inputToken, outputToken } = useSelector(contributeDataSelector);
-  const inputAmount = useSelector(inputAmountSelector);
-  const outputAmount = useSelector(outputAmountSelector);
-  const test = useSelector(testInputAmountSelector)(formConfigs.inputToken);
+  const amountSelector = useSelector(inputAmountSelector);
+  const inputAmount = amountSelector(formConfigs.formName, formConfigs.inputToken);
+  const outputAmount = amountSelector(formConfigs.formName, formConfigs.outputToken);
   return (
     <View style={styled.wrapInput}>
       <Field
@@ -29,9 +28,9 @@ const InputsGroup = ({ onChangeInput, onChangeOutput }) => {
         validate={[
           ...validator.combinedAmount,
         ]}
-        onChangeText={onChangeInput}
-        // editableInput={inputAmount.isLoading}
-        loadingBalance={inputAmount.isLoading}
+        onChange={onChangeInput}
+        editableInput={!inputAmount.loadingBalance}
+        loadingBalance={inputAmount.loadingBalance}
       />
       <AddBreakLine />
       <Field
@@ -42,9 +41,9 @@ const InputsGroup = ({ onChangeInput, onChangeOutput }) => {
         validate={[
           ...validator.combinedAmount,
         ]}
-        onChangeText={onChangeOutput}
-        // editableInput={outputAmount.isLoading}
-        loadingBalance={outputAmount.isLoading}
+        onChange={onChangeOutput}
+        editableInput={!outputAmount.loadingBalance}
+        loadingBalance={outputAmount.loadingBalance}
       />
     </View>
   );

@@ -9,7 +9,6 @@ export const styled = StyleSheet.create({
   },
   button: {
     marginVertical: 50,
-    backgroundColor: COLORS.blue5,
     height: 50,
   },
 });

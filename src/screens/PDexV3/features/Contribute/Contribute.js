@@ -2,7 +2,6 @@ import React from 'react';
 import {RefreshControl, ScrollView, View} from 'react-native';
 import { Header, RowSpaceText } from '@src/components';
 import {compose} from 'recompose';
-import {RoundCornerButton} from '@components/core';
 import { styled as mainStyle } from '@screens/PDexV3/PDexV3.styled';
 import enhance from '@screens/PDexV3/features/Contribute/Contribute.enhance';
 import { useSelector } from 'react-redux';
@@ -10,10 +9,11 @@ import {
   contributeDataSelector,
   statusContributeSelector
 } from '@screens/PDexV3/features/Contribute/Contribute.selector';
-import InputsGroup from '@screens/PDexV3/features/Contribute/Contribute.InputsGroup';
+import InputsGroup from '@screens/PDexV3/features/Contribute/Contribute.inputsGroup';
 import PropTypes from 'prop-types';
 import {createForm} from '@components/core/reduxForm';
 import {formConfigs} from '@screens/PDexV3/features/Contribute/Contribute.constant';
+import {ButtonTrade} from '@components/Button';
 
 const initialFormValues = {
   inputToken: '',
@@ -49,9 +49,10 @@ const Contribute = React.memo(({ onRefresh }) => {
           {({ handleSubmit }) => (
             <>
               <InputsGroup />
-              <RoundCornerButton
-                style={mainStyle.button}
+              <ButtonTrade
+                btnStyle={mainStyle.button}
                 title="Add liquidity"
+                disabled={isLoading}
               />
               <Extra />
             </>

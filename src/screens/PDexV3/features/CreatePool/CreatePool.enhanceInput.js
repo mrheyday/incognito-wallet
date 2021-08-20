@@ -14,18 +14,17 @@ const enhance = WrappedComp => props => {
   const navigation = useNavigation();
   const outputList = useSelector(outputTokensListSelector);
   const inputList = useSelector(inputTokensListSelector);
-  const onChangeInput = (newText) => dispatch(createPoolActions.actionChangeInput(newText));
-  const onChangeOutput = (newText) => dispatch(createPoolActions.actionChangeOutput(newText));
-  const onSelectInputToken = (tokenID) => {
+  const onChange = ({ text, field }) => dispatch(createPoolActions.actionChangeInput({ text, field }));
+  const onSelectInputToken = (token) => {
     batch(() => {
       navigation.navigate(routeNames.CreatePool);
-      dispatch(createPoolActions.actionChangeInputTokenIDStr(tokenID));
+      dispatch(createPoolActions.actionChangeInputTokenIDStr(token?.tokenId));
     });
   };
-  const onSelectOutputToken = (tokenID) => {
+  const onSelectOutputToken = (token) => {
     batch(() => {
       navigation.navigate(routeNames.CreatePool);
-      dispatch(createPoolActions.actionChangeOutputTokenIDStr(tokenID));
+      dispatch(createPoolActions.actionChangeOutputTokenIDStr(token.tokenId));
     });
   };
   const onPressInputSymbol = () => navigation.navigate(routeNames.SelectTokenTrade, { data: inputList, onSelectToken: onSelectInputToken });
@@ -35,8 +34,7 @@ const enhance = WrappedComp => props => {
       <WrappedComp
         {...{
           ...props,
-          onChangeInput,
-          onChangeOutput,
+          onChange,
           onPressInputSymbol,
           onPressOutputSymbol
         }}

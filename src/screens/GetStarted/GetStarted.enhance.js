@@ -307,8 +307,7 @@ const enhance = (WrappedComp) => (props) => {
         !errorMsg //no error
       ) {
         batch(() => {
-          dispatch(contributeActions.actionUpdateContributePoolID('111'));
-          navigation.navigate(routeNames.ContributePool);
+          navigation.navigate(routeNames.CreatePool);
         });
       }
     }, [masterKeys, isInitialing, isCreating, isMigrated, isFetched, errorMsg]),
