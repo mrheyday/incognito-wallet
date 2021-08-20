@@ -9,10 +9,12 @@ import {createForm} from '@components/core/reduxForm';
 import {formConfigs} from '@screens/PDexV3/features/CreatePool/CreatePool.constant';
 import withCreatePool from '@screens/PDexV3/features/CreatePool/CreatePool.enhance';
 import {useSelector} from 'react-redux';
+import EditorAMP from '@screens/PDexV3/features/CreatePool/CreatePool.editorAMP';
 
 const initialFormValues = {
   inputToken: '',
   outputToken: '',
+  amp: ''
 };
 
 const Form = createForm(formConfigs.formName, {
@@ -46,6 +48,7 @@ const CreatePool = React.memo(() => {
                 style={mainStyle.button}
                 title="Create Pool"
               />
+              <EditorAMP />
               <Extra />
             </>
           )}

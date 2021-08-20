@@ -12,6 +12,7 @@ export const formConfigs = {
   formName: 'FORM_CREATE_POOL',
   inputToken: 'inputToken',
   outputToken: 'outputToken',
+  amp: 'amp'
 };
 
 
